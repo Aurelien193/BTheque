@@ -47,6 +47,10 @@
           <option>Autre</option>
         </select>
       </label>
+      <label>ISBN
+        <input name="isbn" type="text" maxlength="17" placeholder="Ex. 9782913652316" autocomplete="off">
+      </label>
+      <p id="isbn-status" class="isbn-status" hidden></p>
       <div class="row">
         <label>Dessinateur<input name="dessinateur" type="text" maxlength="255"></label>
         <label>Scénariste<input name="scenariste" type="text" maxlength="255"></label>
@@ -57,9 +61,12 @@
       </div>
       <div class="row">
         <label>Collection<input name="collection" type="text" maxlength="255" placeholder="Ex. Dargaud Légende"></label>
-        <label>Tome<input name="tome" type="text" maxlength="50" placeholder="Ex. Tome 3, Intégrale"></label>
+        <label>N° dans la série (tome)<input name="tome" type="text" maxlength="50" placeholder="Ex. Tome 3, Intégrale"></label>
       </div>
-      <label>Année<input name="annee" type="number" min="1900" max="2100" step="1"></label>
+      <div class="row">
+        <label>Date d'édition<input name="date_edition" type="text" maxlength="50" placeholder="Ex. 2012, DL 2012-"></label>
+        <label>Nombre de pages<input name="nb_pages" type="number" min="0" step="1"></label>
+      </div>
       <label>Synopsis<textarea name="synopsis" rows="4" placeholder="Raccourci du contenu…"></textarea></label>
       <div class="row">
         <label>Couverture<input name="couverture" type="file" accept="image/*"></label>
