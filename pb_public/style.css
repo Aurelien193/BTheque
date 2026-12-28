@@ -152,6 +152,10 @@ dialog .close {
 
 .error { color: #b00020; margin: 0; }
 
+.isbn-status { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.isbn-status.error { color: #b00020; }
+.isbn-status a { color: var(--accent); }
+
 @media (max-width: 600px) {
   .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.5rem; }
   .topbar h1 { width: 100%; }
