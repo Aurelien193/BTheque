@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma BDThèque</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📚 Ma BDThèque</h1>
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Rechercher…" aria-label="Rechercher">
+      <button id="btn-add" class="primary">+ Ajouter</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="count" class="count"></p>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>Aucune BD pour le moment.<br>Cliquez sur « + Ajouter » pour référencer votre première BD !</p>
+  </main>
+
+  <dialog id="detail" class="sheet">
+    <button class="close" data-close aria-label="Fermer">✕</button>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <dialog id="form-dialog" class="sheet">
+    <button class="close" data-close aria-label="Fermer">✕</button>
+    <h2>Ajouter une BD</h2>
+    <form id="album-form">
+      <label>Titre *<input name="titre" type="text" required maxlength="255"></label>
+      <label>Style
+        <select name="style">
+          <option value="">—</option>
+          <option>Franco-belge</option>
+          <option>Manga</option>
+          <option>Comic US</option>
+          <option>Superhéros</option>
+          <option>Aventure</option>
+          <option>Fantasy</option>
+          <option>Science-fiction</option>
+          <option>Polar</option>
+          <option>Humour</option>
+          <option>Historique</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Dessinateur<input name="dessinateur" type="text" maxlength="255"></label>
+        <label>Scénariste<input name="scenariste" type="text" maxlength="255"></label>
+      </div>
+      <div class="row">
+        <label>Coloriste<input name="coloriste" type="text" maxlength="255"></label>
+        <label>Éditeur<input name="editeur" type="text" maxlength="255"></label>
+      </div>
+      <div class="row">
+        <label>Collection<input name="collection" type="text" maxlength="255" placeholder="Ex. Dargaud Légende"></label>
+        <label>Tome<input name="tome" type="text" maxlength="50" placeholder="Ex. Tome 3, Intégrale"></label>
+      </div>
+      <label>Année<input name="annee" type="number" min="1900" max="2100" step="1"></label>
+      <label>Synopsis<textarea name="synopsis" rows="4" placeholder="Raccourci du contenu…"></textarea></label>
+      <div class="row">
+        <label>Couverture<input name="couverture" type="file" accept="image/*"></label>
+        <label>4<sup>e</sup> de couverture<input name="quatrieme_couverture" type="file" accept="image/*"></label>
+      </div>
+      <p id="form-error" class="error" hidden></p>
+      <button type="submit" class="primary">Enregistrer</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
